@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { CircularProgress } from "@mui/material";
 import Card from "../Card/Card";
+import Carousel from "../Carousel/Carousel";
 import styles from "./Section.module.css";
 
 export default function Section({ title, data, type }) {
@@ -23,9 +24,18 @@ export default function Section({ title, data, type }) {
         <CircularProgress />
       ) : (
         <div className={styles.cardsWrapper}>
-          {data.map((ele) => (
-            <Card key={ele.id} data={ele} type={type} />
-          ))}
+          {!carouselToggle ? (
+            <div className={styles.gridWrapper}>
+              {data.map((ele) => (
+                <Card key={ele.id} data={ele} type={type} />
+              ))}
+            </div>
+          ) : (
+            <Carousel
+              data={data}
+              renderComponent={(item) => <Card data={item} type={type} />}
+            />
+          )}
         </div>
       )}
     </div>

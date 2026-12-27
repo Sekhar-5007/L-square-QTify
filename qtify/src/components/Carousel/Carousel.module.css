@@ -1,0 +1,8 @@
+.wrapper {
+    display:flex;
+    position:relative;
+    width:100%;
+}
+.wrapper :global(.swiper-slide) {
+  width: auto !important;
+}
