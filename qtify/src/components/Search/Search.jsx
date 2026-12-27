@@ -4,7 +4,6 @@ import { ReactComponent as SearchIcon } from "../../assets/search-icon.svg";
 import { styled } from "@mui/system";
 import { truncate } from "../helpers/helpers";
 import { useNavigate } from "react-router-dom";
-import { Tooltip } from "@mui/material";
 import { useAutocomplete } from "@mui/base/useAutocomplete";
 
 const Listbox = styled("ul")(({ theme }) => ({
@@ -39,7 +38,6 @@ const Listbox = styled("ul")(({ theme }) => ({
 function Search({ searchData, placeholder }) {
   const {
     getRootProps,
-    getInputLabelProps,
     value,
     getInputProps,
     getListboxProps,
