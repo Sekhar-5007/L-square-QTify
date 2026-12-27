@@ -1,0 +1,12 @@
+.wrapper {
+  margin-bottom: 18px;
+}
+
+.tab {
+  color: var(--color-white) !important;
+  font-weight: 600 !important;
+  text-transform: none !important;
+  font-family: "Poppins", sans-serif !important;
+  min-width: auto !important;
+  padding: 6px 12px !important;
+}

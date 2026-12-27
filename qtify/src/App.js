@@ -1,34 +1,46 @@
-import './App.css';
-import React, { useState, useEffect } from 'react';
-import Navbar from './components/Navbar/Navbar';
-import Hero from './components/Hero/Hero';
-import Section from './components/Section/Section';
-import { fetchTopAlbums, fetchNewAlbums } from "./api/api";
+import React, { useEffect, useState } from "react";
+import "./App.css";
+import Navbar from "./components/Navbar/Navbar";
+import Hero from "./components/Hero/Hero";
+import Section from "./components/Section/Section";
+import {
+  fetchTopAlbums,
+  fetchNewAlbums,
+  fetchSongs,
+  fetchFilters,
+} from "./api/api";
 
 function App() {
   const [topAlbums, setTopAlbums] = useState([]);
   const [newAlbums, setNewAlbums] = useState([]);
+  const [songs, setSongs] = useState([]);
 
-  useEffect( () => {
-    const getAlbums = async () => {
-      console.log("Fetching albums...");
-      const[top, latest] = await Promise.all([
+  useEffect(() => {
+    const getData = async () => {
+      const [top, latest, allSongs] = await Promise.all([
         fetchTopAlbums(),
         fetchNewAlbums(),
+        fetchSongs(),
       ]);
-      console.log("Top:", top.length, "New:", latest.length);
       setTopAlbums(top);
       setNewAlbums(latest);
+      setSongs(allSongs);
     };
-    getAlbums();
+    getData();
   }, []);
+
   return (
-    <div >
-      
+    <div>
       <Navbar searchData={[...topAlbums, ...newAlbums]} />
-      <Hero/>
+      <Hero />
       <Section title="Top Albums" data={topAlbums} type="album" />
       <Section title="New Albums" data={newAlbums} type="album" />
+      <Section
+        title="Songs"
+        data={songs}
+        filterSource={fetchFilters}
+        type="song"
+      />
     </div>
   );
 }
