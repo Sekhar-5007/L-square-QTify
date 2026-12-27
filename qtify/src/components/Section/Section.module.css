@@ -1,0 +1,29 @@
+.section {
+  padding: 24px 32px;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 18px;
+}
+
+.header h3 {
+  color: var(--color-white);
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.toggleText {
+  cursor: pointer;
+  color: var(--color-primary);
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.cardsWrapper {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 40px;
+}
